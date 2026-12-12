@@ -31,9 +31,9 @@ jobs:
           $dir = Join-Path $env:LOCALAPPDATA "ODTU Asistan"
           Get-ChildItem $dir | Format-Table Name, Length
           $exe = Join-Path $dir "odtu-api.exe"
-          & $exe --help | Select-Object -First 5
+          & $exe --help | Out-String | Write-Output
           if ($LASTEXITCODE -ne 0) { throw "help failed $LASTEXITCODE" }
-          & $exe features | Select-Object -First 3
+          & $exe features | Out-String | Write-Output
           if ($LASTEXITCODE -ne 0) { throw "features failed $LASTEXITCODE" }
           # Sync adımı boruya Türkçe yazınca çökmemeli (kurulum yokken çıkış kodu 1 olabilir; önemli olan hata türü)
           $out = & $exe sais status 2>&1 | Out-String
