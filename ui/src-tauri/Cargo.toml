@@ -1,6 +1,6 @@
 [package]
 name = "odtu-asistan"
-version = "0.1.0"
+version = "0.1.1"
 description = "ODTÜ Asistan masaüstü uygulaması"
 authors = ["Kemal Özyön"]
 edition = "2021"

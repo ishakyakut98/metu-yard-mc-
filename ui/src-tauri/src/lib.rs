@@ -73,7 +73,7 @@ fn start_core(app: &tauri::App) -> CoreState {
         .map(|cmd| {
             let cmd = cmd.args(["api", "--watch-parent"]);
             // `tauri dev`: ön yüz http://localhost:1430'dan gelir; çekirdek bu kökene CORS izni versin.
-            if cfg!(debug_assertions) { cmd.env("BILKENT_API_DEV_ORIGIN", "1") } else { cmd }
+            if cfg!(debug_assertions) { cmd.env("ODTU_API_DEV_ORIGIN", "1") } else { cmd }
         })
         .and_then(|cmd| cmd.spawn().map_err(|e| e.to_string()));
     let child = match spawned {

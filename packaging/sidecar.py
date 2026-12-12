@@ -5,8 +5,16 @@ Tauri bunu `api --watch-parent` ile başlatır; MCP sync tool'u gibi alt süreç
 """
 
 import multiprocessing
+import sys
 
-from odtu_asistan.interfaces.cli import app
+# Windows konsolu/borusu cp1252 olabilir; Türkçe çıktı UnicodeEncodeError ile çökmesin.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
+from odtu_asistan.interfaces.cli import app  # noqa: E402
 
 if __name__ == "__main__":
     multiprocessing.freeze_support()

@@ -25,6 +25,18 @@ from zoneinfo import ZoneInfo
 import httpx
 import typer
 
+
+def _utf8_streams() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if (getattr(stream, "encoding", "") or "").lower().replace("-", "") != "utf8":
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
+_utf8_streams()
+
 from odtu_asistan.config import (
     Settings,
     ensure_home,

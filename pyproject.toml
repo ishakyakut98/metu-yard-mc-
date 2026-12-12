@@ -1,6 +1,6 @@
 [project]
 name = "odtu-asistan"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bilkent öğrencisinin kendi bilgisayarında çalışan, Moodle, STARS ve okul mailini tek yerde toplayan açık kaynak AI asistanı."
 readme = "README.md"
 license = "MIT"

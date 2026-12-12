@@ -42,7 +42,7 @@ from odtu_asistan.tools.read import build_registry
 
 ALLOWED_ORIGINS = ["tauri://localhost", "http://tauri.localhost", "https://tauri.localhost"]
 ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
-DEV_ORIGIN_ENV = "BILKENT_API_DEV_ORIGIN"
+DEV_ORIGIN_ENV = "ODTU_API_DEV_ORIGIN"
 
 
 class ToolCall(BaseModel):

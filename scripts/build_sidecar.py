@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "ui" / "src-tauri" / "binaries"
 PYINSTALLER = "pyinstaller==6.22.3"
+LIB_DIR = "odtu-api-lib"  # Windows --onedir içerik klasörü; çekirdeğin yanına kurulur
 
 
 def target_triple() -> str:
@@ -33,10 +34,16 @@ def main() -> None:
     name = f"odtu-api-{target_triple()}"
     work = ROOT / "build" / "sidecar"
     shutil.rmtree(work, ignore_errors=True)
+    # Windows'ta tek dosya (--onefile) her açılışta kendini %TEMP%'e açar; antivirüs/ASR kuralları bu
+    # açılmayı yarıda kesince "No module named 'encodings'" ile çöker. Orada --onedir: dosyalar kurulumla
+    # gelir (Tauri resources: odtu-api-lib/), açılışta hiçbir şey çıkarılmaz. macOS/Linux tek dosya kalır.
+    onedir = sys.platform == "win32"
+    dist = work / "dist" if onedir else OUT
     cmd = [
         "uv", "run", "--extra", "app", "--with", PYINSTALLER,
-        "pyinstaller", "--noconfirm", "--onefile", "--console", "--name", name,
-        "--distpath", str(OUT), "--workpath", str(work / "work"), "--specpath", str(work),
+        "pyinstaller", "--noconfirm", "--onedir" if onedir else "--onefile", "--console", "--name", name,
+        *(["--contents-directory", LIB_DIR] if onedir else []),
+        "--distpath", str(dist), "--workpath", str(work / "work"), "--specpath", str(work),
         "--collect-data", "odtu_asistan",
         "--collect-submodules", "odtu_asistan",
         "--collect-submodules", "uvicorn",
@@ -47,6 +54,12 @@ def main() -> None:
     ]
     print("$", " ".join(cmd))
     subprocess.run(cmd, cwd=ROOT, check=True)
+    if onedir:
+        built = dist / name
+        OUT.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(OUT / LIB_DIR, ignore_errors=True)
+        shutil.move(str(built / LIB_DIR), str(OUT / LIB_DIR))
+        shutil.copy2(built / f"{name}.exe", OUT / f"{name}.exe")
     exe = OUT / (name + (".exe" if sys.platform == "win32" else ""))
     print(f"Sidecar: {exe} ({exe.stat().st_size / 1e6:.0f} MB)")
 

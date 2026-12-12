@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import importlib.resources
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -134,8 +135,11 @@ def _odtu_cmd() -> list[str]:
 
 def _run_cli(args: list[str]) -> dict[str, Any]:
     try:
+        # Çocuğun çıktısı her zaman UTF-8: Windows'ta boru cp1252/cp1254 olur ve "✓", "ı" gibi
+        # karakterler UnicodeEncodeError ile adımı düşürürdü.
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
         proc = subprocess.run([*_odtu_cmd(), *args], stdin=subprocess.DEVNULL, capture_output=True,
-                              text=True, timeout=SYNC_TIMEOUT)
+                              text=True, encoding="utf-8", errors="replace", env=env, timeout=SYNC_TIMEOUT)
     except subprocess.TimeoutExpired:
         return {"command": "odtu " + " ".join(args), "ok": False, "output": f"{SYNC_TIMEOUT} sn içinde bitmedi"}
     out = _ANSI.sub("", (proc.stdout + proc.stderr).strip())
