@@ -1,0 +1,4 @@
+{"courses": [
+  {"id": 101, "assignments": [{"id": 555, "name": "Homework SECRETTITLE", "intro": "<p>Do this SECRETINTRO</p>", "duedate": 1767225600}]},
+  {"id": 102, "assignments": []}
+], "warnings": []}

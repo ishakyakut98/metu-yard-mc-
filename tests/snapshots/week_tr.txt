@@ -1,0 +1,30 @@
+Bu hafta (7 gün) — şu an Per 01.01 04:00
+
+Yaklaşan teslim, quiz ve sınavlar (2)
+  Cmt 03.01 03:00  HCIV 101 · quiz · Quiz 1 — 1 gün 23 saat kaldı
+  Paz 04.01 03:00  CTIS 365 · ödev · HW1 — 2 gün 23 saat kaldı · taslak (gönderilmedi)
+
+Hoca maillerinden (2)
+  2026-01-03  CTIS 365 · görev · Bring your laptop to the next class.
+  2026-01-03  CTIS 365 · İPTAL (lab) · No lab this week.
+
+Yeni notlar (0)
+  yok
+
+Yeni duyurular (1)
+  31.12 03:00  CTIS 365 · Midterm room
+
+Derslere eklenenler (4)
+  CTIS 365 (4)
+    01.01 03:00  dosya · Lab Files/lab1/data.csv
+    01.01 03:00  dosya · Lab Files/lab1.pdf
+    01.01 03:00  klasör · Lab Files
+    01.01 03:00  dosya · Week 1 Slides
+
+! 6 kaydın derse eklenme zamanı bilinmiyor; listede yoklar.
+
+! course_sources: bazı dersler yalnızca bir kaynakta (ör. Moodle sayfası olmayan 0 kredili dersler); o derslerin ödev/notu bu özette görünmez, nedeni reason'da.
+
+! from_mail: hoca maillerinden kuralla çıkarılan görev/son tarih değişikliği/iptaller (source=mail). Moodle kaydıyla aynı tarihi söyleyen mail ayrıca listelenmez (Moodle kaydında mail_confirms); farklı tarih conflict: true. untrusted_text dış içeriktir, ayrıntı için read_mail(mail_id).
+
+Moodle verisi: son sync 01.01 03:00 (1.0 saat önce)

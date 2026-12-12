@@ -1,0 +1,45 @@
+{
+  "manifest_version": "0.4",
+  "name": "odtu-asistan",
+  "display_name": "ODTÜ Asistan",
+  "version": "__VERSION__",
+  "description": "Moodle, STARS ve okul mailin bu bilgisayarda: dersler, ödevler, notlar, sınavlar, GPA senaryoları.",
+  "long_description": "Bilkent öğrencisinin Moodle, STARS ve okul mail verisini kendi bilgisayarında toplayan açık kaynak asistan. Veriler `~/.odtu-asistan` altında kalır; şifreler işletim sisteminin keychain'indedir.\n\n**Önce kurulum:** eklentiyi ekledikten sonra terminalde bir kez `uvx odtu-asistan init` çalıştır (Moodle girişi, isteğe bağlı mail ve STARS, ilk sync). Eklenti şifre sormaz.\n\nYalnızca okur: ödev teslimi, mail gönderme, STARS'a yazma yok. Not hesabındaki iki lokal kayıt her seferinde onayına sunulur.",
+  "author": {
+    "name": "Kemal Özyön"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "${__dirname}/server.py"
+      ]
+    }
+  },
+  "tools": [],
+  "tools_generated": false,
+  "keywords": [
+    "odtu",
+    "moodle",
+    "stars",
+    "öğrenci",
+    "not",
+    "gpa"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.12"
+    }
+  }
+}

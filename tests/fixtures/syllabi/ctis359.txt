@@ -1,0 +1,30 @@
+# Gerçek Moodle syllabus'ından alıntı (yalnızca değerlendirme/devam/FZ bölümleri). Testler bu metni kurallı ayrıştırıcıya verir.
+Assessments
+Attendance - Class Participation
+Quiz 1: (Week 6- TBA)
+Quiz 2: (Week 12 - TBA)
+Midterm: (Week 9 - TBA)
+Final Exam (ALL Chapters- TBA)
+5 %
+10 %
+10 %
+35 %
+40 %
+Course Objectives:
+The aim of this course is to introduce principles of software engineering. It covers software processes,
+software project management, requirements, design, development and test. It introduces the
+fundamentals of software management and software system models with an emphasis on software
+development process models, project management techniques and contemporary modeling notations.
+Attendance Policy:
+Attendance is compulsory in this course, students are expected to attend at least 50% of all the lectures.
+In order to get credit from “Attendance and Class Participation” item of the “Assessments” students
+must participate in in-class lectures.
+Makeup Policy:
+Makeup may ONLY be given to the students with a Bilkent University Health Center approved medical
+report for the midterm exam. Eligible students with final exam makeup can enter the retake exam.
+
+Minimum Requirements to Qualify for the Final Exam
+[Do not miss more than 50% of all the lectures ] AND [collect min. 25 /100 points from the weighted
+average of the midterm and quizzes before the FZ* grade date].
+* It should be noted that the FZ grade may affect students' scholarships. It is recommended to
+visit the regulations

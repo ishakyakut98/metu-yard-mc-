@@ -1,0 +1,154 @@
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+    <html>
+    <head>
+        <title>STARS::SRS (radon)</title>
+
+        <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+        <meta http-equiv="content-language" content="TR">
+
+        <link rel="stylesheet" href="css/common.css?t=fff" media="screen" type="text/css">
+        <link rel="stylesheet" href="css/highlighter.css" media="screen" type="text/css">
+        <link rel="stylesheet" href="css/vforms.css" media="screen" type="text/css">
+        <link rel="stylesheet" href="css/tables.css" media="screen" type="text/css">
+        <link rel="stylesheet" href="css/button.css" media="screen" type="text/css">
+
+        <link rel="stylesheet" href="css/print.css" media="print" type="text/css">
+
+        <link rel="stylesheet" href="css/common2.css?t=fff" media="screen" type="text/css">
+
+        <script type="text/javascript">
+            var DHTML_SUITE_JS_FOLDER = 'dhtml-suite/js/separateFiles/';
+            var DHTML_SUITE_THEME_FOLDER = "dhtml-suite/themes/";
+            var DHTML_SUITE_THEME = 'blue';
+        </script>
+        <script type="text/javascript" src="dhtml-suite/js/ajax.js"></script>
+        <script type="text/javascript" src="dhtml-suite/js/separateFiles/dhtmlSuite-common.js"></script>
+
+        <script src="js/init-dhtml.js"></script>
+
+        <script src="js/jquery-1.2.6.pack.js"></script>
+        <script src="js/interface/compressed/iutil.js"></script>
+        <script src="js/jquery.form.js"></script>
+        <script src="js/jquery.corner.js"></script>
+
+        <script type="text/javascript" src="js/common.js?v=0.0.1"></script>
+        <script type="text/javascript" src="js/rollover_effect.js?v=0.0.1"></script>
+        <script type="text/javascript" src="js/vforms.js?v=0.0.1"></script>
+        <script type="text/javascript" src="js/boxover.js?v=0.0.1"></script>
+        <script type="text/javascript" src="js/ajaxlib.js?v=0.0.2"></script>
+
+        <link rel="shortcut icon" href="favicon.ico" />
+
+    </head>
+    <body>
+
+    <div id="westContent"></div>
+
+    <div id="eastContent"></div>
+
+    <div id="northContent"><div id="headerDiv">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td width="90" valign="top"><img src="images/logos/stars_logo_small.gif" align="left" width="90" height="30"></td>
+      <td>
+        <div class="logoTopTitle">Student Academic Information Registration System<br></div>
+      </td>
+      <td align="right" valign="top">
+        <div id="menuBarContainer" style="position:absolute; z-index:100; right:5px">
+          <div id="rightDiv"></div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div id="menuBarContent">
+
+</div>
+</div>
+
+    <div id="center">
+            </div>
+
+    <div id="southContent"><div style="text-align: center;">
+  <strong>SRS</strong> &copy; BITS.
+
+    </div>
+</div>
+
+    <script src="js/setup-dhtml.js"></script>
+    <script type="text/javascript">
+        function preLogout(name) {
+            var messageContent = "Dear " + name + "<br><br>Are you sure you want to log out from SRS?<br><br><hr><br><br>" +
+                "<input type=button value=YES onclick='logout()'> &nbsp;&nbsp; " +
+                "<input type=button value=NO onclick='closeMessage()'>";
+
+            displayStaticMessage(messageContent, 'modalDialog_contentDiv_question');
+        }
+
+        // entrance notice
+        function entranceNotice() {
+            var messageContent = "Dear Bilkent Student<br><br>Your grades will be sent to your e-mail address after 17:30, 22 Jan, also you can see your grades after 18:00 thru SRS<br><br><hr><br>" +
+                "<div align=center><input type=button value=OK class=actionbutton onclick='closeMessage()'></div>";
+
+            displayStaticMessage(messageContent, 'modalDialog_contentDiv_error');
+        }
+
+        function preTimeOut() {
+            var messageContent = "Dear SRS User<br><br>You have been logged out automatically by the system. Please, login again.<br><br><hr><br>" +
+                "<div align=center><input type=button value=OK class=actionbutton onclick='logout()''></div>";
+
+            displayStaticMessage(messageContent, 'modalDialog_contentDiv_error');
+        }
+
+        function logout() {
+            location.href = 'ajax/logout.php';
+        }
+
+        function ajaxError(str) {
+            if (str.indexOf('Logout') == 0) {
+                preTimeOut();
+            } else
+                alert(str);
+        }
+
+        function ajaxError2(str) {
+            if (str.indexOf('Logout') == 0) {
+                preTimeOut();
+            } else {
+                //alert(str);
+                displayStaticMessage(str + '<br><br><center><input type=button value=" OK " onclick="closeMessage()"></center>', 'modalDialog_contentDiv_error', 400, 250);
+            }
+
+        }
+
+        // GoToHomePage from Announcements
+        function GoToHomePage() {
+
+            document.getElementById('menuBarContainer').style.display = '';
+
+            var fre = document.announcements.elements;
+            var ids = '';
+            for (i = 0; i < fre.length; i++) {
+                if (fre[i].type == 'checkbox')
+                    if (fre[i].checked)
+                        if (ids == '')
+                            ids = fre[i].id;
+                        else ids = ids + '-' + fre[i].id
+            }
+
+            url = "ajax/home.php?HIDEIDS=" + ids;
+            //alert(url);
+            //if(!paneSplitter.isUrlLoadedInPane("center",url))
+            paneSplitter.loadContent("center", url, 0, "doRolloverEffect('coursesHome')");
+
+            return false;
+        }
+    </script>
+
+    
+    <script>completeLogin('HOME')</script>
+
+    
+    </body>
+    </html>

@@ -1,0 +1,44 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Kişisel veri ve ayarlar — asla repoya girmez
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data.db
+config.toml
+.env
+.env.*
+
+# Temizlenmemiş ham Moodle/STARS dökümleri için park yeri
+tests/fixtures/**/raw/
+
+# Editör / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Masaüstü uygulaması (Tauri) derleme çıktıları
+ui/node_modules/
+ui/dist-app/
+ui/src-tauri/target/
+ui/src-tauri/gen/
+ui/src-tauri/binaries/
+
+# Claude Code yerel ayarları
+.claude/
+
+# Cloudflare (wrangler) yerel dosyaları
+site/.wrangler/
+
+# Tanıtım videosu (Remotion) bağımlılıkları ve render çıktıları
+video/node_modules/
+video/out/

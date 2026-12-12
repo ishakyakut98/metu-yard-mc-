@@ -1,0 +1,83 @@
+# Gerçek Moodle syllabus'ından alıntı (yalnızca değerlendirme/devam/FZ bölümleri). Testler bu metni kurallı ayrıştırıcıya verir.
+Assessments
+In-class Participation:
+In-lab Participation:
+Homework (2 Homework):
+Lab Quiz (2 Quizzes):
+Lab Project:
+Lab Exam:
+Midterm Exam:
+Term Project:
+Final Exam:
+3%
+3%
+6%
+8%
+5%
+10%
+25%
+10%
+30%
+Course Objectives:
+This course will provide an introduction to the important concepts in statistics with programming
+examples to make the connection between concepts and implementation. The focus throughout the
+course will be on developing an understanding of the rationale, the correct interpretation, and the
+appropriate applications of some of the most commonly used statistical techniques. The course will
+also familiarize students with essential software tools and techniques to acquire, prepare and visualize
+data for further statistical modeling and analysis. No previous research or statistical knowledge is
+assumed of the student. The emphasis will be on concepts and applications rather than just
+computations.
+Attendance Policy:
+Lecture Hours: Attendance is compulsory in this course. Students are expected to attend a t least 70%
+of all the lectures i.e., if a student will miss more than 12 hours of lectures, he/she can get FZ.
+Lab Hours: If a student will miss more than 7 hours of lab sessions, he/she will get 0 from “In-lab
+Participation” and “Lab Exam”.
+Makeup Policy:
+Midterm or Final exam makeup may ONLY be given to students with a Bilkent University Health
+Center approved medical report. A failing student who will fail to show up either to tak e the final
+exam and/or the makeup exam will get a FX grade.
+Minimum Requirements to Qualify for the Final Exam
+A student who will fail to collect a total of 2 5/100 points from the weighted average of the midterm
+exam, homework, lab quiz, lab exam AND attend less than 70% of all the lectures will get FZ* grade
+i.e., he/she will not be permitted to take the final exam and must repeat the course.
+It should be noted that the FZ grade may affect students' scholarships. It is recommended to visit the
+regulations page published by Bilkent University once again.
+COURSE OUTLINE
+Week Lecture Topics Lab Topics
+1
+Sep. 16 – Sep. 18
+Information A bout the C ourse: Objective,
+Textbook, Lab Sessions & Grading . Introduction to
+R.
+NO LAB
+2
+Sep. 21 – Sep. 25
+Introduction to Statistics : Statistics, Science, and
+Observations, Populations and Samples, Data
+Structures, Research Methods, and Statistics,
+Variables and Measurement, Statistical Notation.
+Lab 1:
+Types of variables, Some
+Built-in functions, logical
+variables and operators,
+vectors, matrices, data frame &
+tibble
+3
+Sep. 28 – Oct. 2
+Frequency Distribution: Frequency Distribution
+Tables.
+Lab 2:
+Factors, if statement, while &
+for loop, Creating a new
+Oct. 5 – Oct. 9
+Oct. 12 – Oct. 16
+Oct. 19 – Oct. 23
+Oct. 26 – Oct. 27
+Nov. 2 – Nov. 6
+Nov. 9 – Nov. 13
+Nov. 16 – Nov. 20
+Nov. 23 – Nov. 27
+Nov. 30 – Dec. 4
+Dec. 7 – Dec. 11
+Dec. 14 – Dec. 18
+Dec. 21 – Dec. 25

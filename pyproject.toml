@@ -1,0 +1,76 @@
+[project]
+name = "odtu-asistan"
+version = "0.1.0"
+description = "Bilkent öğrencisinin kendi bilgisayarında çalışan, Moodle, STARS ve okul mailini tek yerde toplayan açık kaynak AI asistanı."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Kemal Özyön" }]
+keywords = ["odtu", "moodle", "stars", "mcp", "student", "assistant"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Turkish",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Education",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2",
+    "keyring>=25",
+    "typer>=0.12",
+    "playwright>=1.65.0",
+    "beautifulsoup4>=4.15.0",
+    "pypdf>=5",
+    "mcp>=2.3",
+    "tzdata>=2024.1; sys_platform == 'win32'",  # Windows'ta IANA saat dilimi verisi yok
+]
+
+[project.urls]
+Homepage = "https://github.com/kemalozyon/odtu-asistan"
+Repository = "https://github.com/kemalozyon/odtu-asistan"
+Issues = "https://github.com/kemalozyon/odtu-asistan/issues"
+
+[project.scripts]
+odtu = "odtu_asistan.interfaces.cli:app"
+# `uvx odtu-asistan ...` paket adıyla çalışsın diye aynı komut
+odtu-asistan = "odtu_asistan.interfaces.cli:app"
+
+[project.optional-dependencies]
+app = [
+    "fastapi>=0.162.5",
+    "uvicorn>=0.54.0",
+]
+# Taranmış PDF'ler için OCR (madde 15); sistemde Tesseract da gerekir. Varsayılan kurulumda yok.
+ocr = [
+    "pytesseract>=0.3.10",
+    "pypdfium2>=4.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/odtu_asistan"]
+artifacts = ["src/odtu_asistan/ui_dist/*.html"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/odtu_asistan", "tests", "README.md", "pyproject.toml"]
+artifacts = ["src/odtu_asistan/ui_dist/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

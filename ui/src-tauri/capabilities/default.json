@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Ana pencere: yalnızca çekirdek Tauri izinleri; sidecar Rust'tan başlatılır, arayüz kabuk çalıştıramaz.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

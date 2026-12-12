@@ -1,0 +1,79 @@
+{
+  "sitename": "Fake University Moodle",
+  "username": "fakestudent",
+  "firstname": "Deniz",
+  "lastname": "Örnek",
+  "fullname": "Deniz Örnek",
+  "lang": "en",
+  "userid": 4242,
+  "siteurl": "https://moodle.example.test/current",
+  "userpictureurl": "https://moodle.example.test/current/pluginfile.php/1/user/icon/f1",
+  "functions": [
+    {
+      "name": "core_webservice_get_site_info",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_enrol_get_users_courses",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_course_get_contents",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_assign_get_assignments",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_assign_get_submission_status",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_forum_get_forums_by_courses",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_forum_get_forum_discussions",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_calendar_get_action_events_by_timesort",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_course_get_updates_since",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_folder_get_folders_by_courses",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_course_check_updates",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_forum_get_discussion_posts",
+      "version": "2024100700"
+    },
+    {
+      "name": "core_calendar_get_calendar_upcoming_view",
+      "version": "2024100700"
+    },
+    {
+      "name": "mod_assign_save_submission",
+      "version": "2024100700"
+    },
+    {
+      "name": "tool_mobile_get_autologin_key",
+      "version": "2024100700"
+    }
+  ],
+  "downloadfiles": 1,
+  "uploadfiles": 0,
+  "release": "4.5.1 (Build: 20241209)",
+  "version": "2024100701",
+  "userprivateaccesskey": "PRIVATEKEY-SHOULD-NEVER-APPEAR",
+  "siteid": 1
+}

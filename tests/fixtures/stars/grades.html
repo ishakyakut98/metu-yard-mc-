@@ -1,0 +1,139 @@
+
+<table cellpadding=2 cellspacing=5 width=625 class=printMod>
+ 			<caption style='text-align:center'>Grades</caption>
+		     <tr class=nobottom>
+ 				<td width=100 align=center class=nobottom><img src='https://stars.example.test/webserv/image.php?ID=21000001&cry=00000000000000000000000000000000'  border=1 width=80></td>
+
+ 				<td class=nobottom width=325>
+
+ 				<table height=100 width=325>
+ 				<tr class=row1>
+ 					<td width=150>Name</td>
+ 					<td>Deniz</td>
+ 				</tr>
+ 				<tr class=row2>
+	 				<td width=150>Last Name</td>
+ 					<td>Örnek</td>
+ 				</tr>
+ 				<tr class=row1>
+	 				<td width=150>Bilkent ID Number</td>
+ 					<td>21000001</td>
+ 				</tr>
+ 				<tr class=row2>
+	 				<td width=150>Current Status</td>
+ 					<td>Continuing Student</td>
+ 				</tr>
+ 				</table>
+
+				</td>
+				<td class=nobottom width=200 valign=top align=right> Date of Printing:<br>11.11.2026</td>
+ 			</tr>
+ 			</table><br>
+<h4>No assessment grades found for ABC 290 Internship</h4><div class='gradeDiv'><h4>&nbsp; Grade Records for ABC 359 Software Craft</h4><div><table><tr><th>Title</th><th>Type</th><th>Date</th><th>Grade</th><th>Comment</th></tr><tr><td colspan=5 class=sep>QME</td></tr><tr><td>Quiz</td><td>QME</td><td>23/10/2026</td><td><b>71,5</b> / 100</td><td>first quiz</td></tr></table></div></div><h4>No assessment grades found for GE 100 Campus Program</h4><h4>No assessment grades found for XYZ 358 Writing Well </h4><h4>No assessment grades found for HIS 101 World History I</h4><h4>No assessment grades found for ABC 365 Data Things</h4><h4>No assessment grades found for HIS 102 World History II</h4>
+
+        <script type="text/JavaScript">
+
+            // URLEncode - URLDecode
+            $.extend({
+                URLEncode: function (c) {
+                    var o = '';
+                    var x = 0;
+                    c = c.toString();
+                    var r = /(^[a-zA-Z0-9_.]*)/;
+                    while (x < c.length) {
+                        var m = r.exec(c.substr(x));
+                        if (m != null && m.length > 1 && m[1] != '') {
+                            o += m[1];
+                            x += m[1].length;
+                        } else {
+                            if (c[x] == ' ')o += '+'; else {
+                                var d = c.charCodeAt(x);
+                                var h = d.toString(16);
+                                o += '%' + (h.length < 2 ? '0' : '') + h.toUpperCase();
+                            }
+                            x++;
+                        }
+                    }
+                    return o;
+                },
+                URLDecode: function (s) {
+                    var o = s;
+                    var binVal, t;
+                    var r = /(%[^%]{2})/;
+                    while ((m = r.exec(o)) != null && m.length > 1 && m[1] != '') {
+                        b = parseInt(m[1].substr(1), 16);
+                        t = String.fromCharCode(b);
+                        o = o.replace(m[1], t);
+                    }
+                    return o;
+                }
+            });
+
+
+            $(document).ready(function () {
+                $("a.gradeLnk").click(function () {
+                    var dv = this.parentNode;
+                    $(this.parentNode).html('Please wait for loading...');
+
+                    //$(this.parentNode).load('ajax/gradeAndAttend/test.php');
+                    $.get('ajax/gradeAndAttend/grade.php?course=' + this.id + '&noinfo=y', function (data) {
+                        $(dv).html(data);
+                        //alert('Load was performed.');
+                    });
+
+                });
+            });
+        </script>
+
+
+        <style>
+/**
+ Güzel görünen title li div ler
+**/
+.gradeDiv {
+	width: 100%;
+    max-width: 600px;
+	/*height: 200px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	*/
+	background-color: #e6eef2;
+	border:3px solid #78aac1;
+	padding:0;
+	font-size:11px;
+	margin-bottom:5px;
+	margin-top:5px;
+}
+
+.gradeDiv h4 {
+	width:100%;
+	background-color: #cddce3;
+	color:#000;
+	margin:0;
+	padding-top:2px;	
+	padding-bottom:2px;
+}
+
+.gradeDiv div {
+	padding:5px;
+}
+
+.gradeDiv table {
+	padding:3px;
+	width:100%;
+}
+
+.gradeDiv table td {
+	border-bottom:1px solid #fff;
+}
+
+.gradeDiv table th {
+	background-color: #cddce3;
+	font-size:10px;
+}
+
+.gradeDiv table td.sep {
+	background-color: white;	
+	color:#78aac1;	
+}
+</style>    

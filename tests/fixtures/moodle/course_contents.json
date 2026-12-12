@@ -1,0 +1,9 @@
+[
+  {"id": 1, "name": "General", "modules": [
+    {"id": 11, "name": "Announcements", "modname": "forum"},
+    {"id": 12, "name": "Week 1 Slides SECRETFILENAME.pdf", "modname": "resource"}
+  ]},
+  {"id": 2, "name": "Week 2", "modules": [
+    {"id": 21, "name": "Lab Folder", "modname": "folder"}
+  ]}
+]

@@ -1,0 +1,91 @@
+<fieldset>
+<legend>Academic Status</legend>
+	<table width=99% border=0 cellpadding=3>
+	<tr>
+		<td width="80">
+   		<img src="https://stars.example.test/webserv/image.php?ID=21000001&cry=00000000000000000000000000000000"  border=1 width="80">
+   		</td>
+   		<td>
+   			<table height="100">
+			<tr><td>Deniz</td></tr>
+			<tr><td>Örnek</td></tr>
+			<tr><td>ABC</td></tr>
+			<tr><td>21000001</td></tr>
+			<tr>
+				<td><input id="logoutButton" type=button value='Logout' class="actionbutton" onclick="preLogout('Deniz Örnek')"></td>
+			</tr>
+   			</table>
+   		</td>
+   	</tr>
+   	<tr>
+   		<td colspan="2">
+   			<table class='standard nobottom' width="100%">
+   			<tr class="row1"><td>CGPA</td> 	 <td>3.05</td> </tr>
+           			<tr class="row2"><td>Standing</td>  <td>HONOUR</td> </tr>
+           			<tr class="row1"><td>Class</td> <td>3</td> </tr>
+   			</table>
+   			
+   			<table class='standard nobottom' width="100%">
+   			<tr class="row2"><td colspan="2">
+   				Curriculum Semester&nbsp;&nbsp;: 5<br>
+   				Registration Semester: 5   			</td></tr>
+   			</table>
+
+   			<table class=standard width="100%">
+   			<tr class="row1"><td colspan="2">* Mobile Phone:</td></tr>
+   			<tr class="row1"><td colspan="2">
+                    +900000000000                </td></tr>
+   			<tr class="row1"><td colspan=2>* Contact E-Mail Address:</td></tr>
+   			<tr class="row2">
+   				<td colspan=2>   				
+                    deniz.ornek@ug.example.test   				</td>
+   			</tr>   				
+   			</table>
+
+            <em style="color: #999999; padding:3px;">* You can contact the Registrar's Office to set/update your e-mail address and/or mobile phone number.</a></em>
+
+   		</td>
+   	</tr>
+   	</table>
+
+</fieldset>
+
+
+<!-- LINKS -->				
+
+<fieldset>
+<legend>Useful Links </legend>
+	<div id='linksTab'>
+	<div class='DHTMLSuite_aTab'>
+		<ul>
+			<li><a href="https://webmail.bilkent.edu.tr/" target="_odtu">WebMail</a></li>
+			<li><a href="http://www.bilkent.edu.tr" target="_odtu">Bilkent University Page</a></li>
+			<li><a href="http://dormnet.bilkent.edu.tr/" target="_dormNet">Dorm-Net</a></li>
+			<li><a href="http://library.bilkent.edu.tr" target="_bliss">Bilkent University Library</a></li>
+			<li><a href="http://www.bilkent.edu.tr/~transprt/" target="_busSchedule">Bus Schedules</a></li>
+			<li><a href="http://w3.bilkent.edu.tr/odtu/academic-calendar/" target="_acadCalc">Academic Calendar</a></li>
+			<li><a href="http://w3.bilkent.edu.tr/www/yonetmelikler/" target="_acadReg">Academic Regulations</a></li>
+			<li><a href="http://www.exchange.bilkent.edu.tr/" target="_exchProg">Exchange Programs</a></li>
+
+            			    <li><a href="/srs-v2/licenses/index" target="new">Licences</a></li>
+            		</ul>
+	</div>
+	
+	<div class='DHTMLSuite_aTab'>				
+		<div id="bookmarksDiv">
+			no private links <br><br><a href="javascript:openPage('center','bookmarksPane','ajax/bookmarks.php', 'Bookmarks','Bookmarks', true,'initFormValidation()')">add link</a>		</div>
+	</div>
+</div>	
+</fieldset>
+
+<script>
+	
+	// tab view	
+	tabViewObj.setParentId('linksTab');
+	tabViewObj.setTabTitles( Array('Links','Your Bookmarks') );
+	tabViewObj.setCloseButtons(Array(false));
+	tabViewObj.setIndexActiveTab(0);
+	tabViewObj.setWidth('98%');
+	tabViewObj.setHeight('100%');
+	tabViewObj.init();	
+</script>
