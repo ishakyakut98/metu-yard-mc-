@@ -1,0 +1,33 @@
+name: Sidecar check
+
+# Windows'ta PyInstaller çekirdeğini derler ve gerçekten açılıyor mu diye çalıştırır.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: ui/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: ui
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12" }
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv run python scripts/build_sidecar.py
+      - name: Çekirdek açılıyor mu
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem ui/src-tauri/binaries/odtu-api-*.exe | Select-Object -First 1
+          & $exe.FullName --help
+          if ($LASTEXITCODE -ne 0) { throw "help failed $LASTEXITCODE" }
+          & $exe.FullName features | Select-Object -First 5
+          if ($LASTEXITCODE -ne 0) { throw "features failed $LASTEXITCODE" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sidecar-windows, path: ui/src-tauri/binaries/*.exe }
